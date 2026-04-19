@@ -33,3 +33,6 @@ test_sync2.js
 
 # OS files
 .well-known/
+
+# Planning/design docs (generated)
+docs/superpowers/
