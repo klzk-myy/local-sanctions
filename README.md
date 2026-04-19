@@ -232,14 +232,19 @@ node tests/e2e/import-flow.test.js  #  6 tests - Import UI flow
 
 ## Known Limitations
 
-1. **No deletion handling** - Removed sanctions persist indefinitely
-2. **ETL vs Sync field extraction** - ETL checks more ID fields than sync
-3. **No authentication** - All pages are publicly accessible
-4. **No CSRF protection** - Forms lack CSRF tokens
+1. **ETL vs Sync field extraction** - ETL checks more ID fields than sync
+2. **No authentication** - All pages are publicly accessible
+3. **No CSRF protection** - Forms lack CSRF tokens
 
 ## Security Notes
 
 - Database credentials are in `config.php` (not in web root)
 - Search uses prepared statements (SQL injection protected)
-- Name search uses `escape_string()` for LIKE queries
+- Name search properly escapes LIKE wildcards (`%`, `_`)
 - JSON output uses `JSON_UNESCAPED_UNICODE`
+
+## Data Integrity
+
+- Entity matching uses OpenSanctions stable `external_id` (not name/caption)
+- Updates sync both `matches` and `entities` tables
+- Hard deletes remove entities that no longer appear in OpenSanctions data
