@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Playwright
+.playwright-mcp/
+test-results/
+
+# Downloaded data
+targets.nested.json
+targets.nested.new.json
+*.json.1
+
+# Progress files
+setup/download_progress.json
+setup/compare_progress.json
+setup/compare_result.json
+setup/etl_progress.log
+
+# Config with secrets (commit config.php.example instead)
+# config.php
+
+# Test files (not part of project)
+test_*.js
+test_api.js
+test_click.js
+test_compare.js
+test_form.js
+test_post.js
+test_progress.js
+test_simple.js
+test_sync.js
+test_sync2.js
+
+# OS files
+.well-known/
