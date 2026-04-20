@@ -129,7 +129,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Handle GET to check progress
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (file_exists($progressFile)) {
-        $progress = json_decode(file_get_contents($progressFile), true);
+        $content = file_get_contents($progressFile);
+        $progress = json_decode($content, true);
+        if ($progress === null && $content !== '') {
+            // JSON decode error, return default
+            $progress = ['status' => 'error', 'message' => 'Invalid progress file'];
+        }
         echo json_encode($progress);
     } else {
         echo json_encode(['status' => 'idle']);

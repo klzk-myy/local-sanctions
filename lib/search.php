@@ -20,8 +20,8 @@ function searchMatches(array $params, int $page = 1, int $perPage = 10): array {
     if (!empty($params['name'])) {
         $conditions[] = "name LIKE ?";
         $types .= 's';
-        $escaped = $db->escape_string($params['name']);
-        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $escaped);
+        // Escape LIKE wildcards manually - prepared statement handles the rest
+        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $params['name']);
         $values[] = '%' . $escaped . '%';
     }
 
